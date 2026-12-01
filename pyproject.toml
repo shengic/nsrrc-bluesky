@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nsrrc-bluesky"
+version = "0.1.0"
+description = "Qt control and data-acquisition UI for NSRRC beamlines, built on Bluesky/ophyd"
+requires-python = ">=3.10"
+dependencies = [
+    "bluesky>=1.13",
+    "ophyd>=1.9",
+    "pyepics",
+    "event-model",
+    "numpy",
+    "pandas",
+    "h5py",
+    "pyyaml",
+    "PySide6",
+    "pyqtgraph",
+]
+
+[project.scripts]
+nsrrc-bluesky = "nsrrc_bluesky.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["nsrrc_bluesky*"]

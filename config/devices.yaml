@@ -1,0 +1,47 @@
+# Device configuration for the NSRRC Bluesky UI.
+# Replace the PV names below with the real beamline PVs when they are available.
+# Device types:
+#   motor     - EPICS motor record (prefix without field, e.g. BL07A:m1). Used as a positioner.
+#   setpoint  - a writable PV used as a positioner (optional separate readback_pv).
+#   readback  - a read-only PV used as a detector / monitor.
+beamline: SIM
+epics:
+  # Address list for Channel Access. For the beamline, set the CA gateway or subnet,
+  # e.g. "10.1.1.255" or "cagw.nsrrc.org.tw", and auto_addr_list: false.
+  ca_addr_list: "127.0.0.1"
+  ca_auto_addr_list: false
+data_dir: ./data
+connect_timeout: 5.0
+
+devices:
+  - name: m1
+    label: Sample X
+    type: setpoint
+    pv: TEST:m1
+    units: mm
+    step: 0.1
+  - name: m2
+    label: Sample Y
+    type: setpoint
+    pv: TEST:m2
+    units: mm
+    step: 0.1
+  - name: det
+    label: Detector
+    type: readback
+    pv: TEST:det
+  - name: det2
+    label: Detector 2
+    type: readback
+    pv: TEST:det2
+  - name: counter
+    label: Heartbeat counter
+    type: readback
+    pv: TEST:counter
+    kind: monitor      # shown live, not selectable as a scan detector
+  # Example of a real motor record (uncomment and edit when PVs are known):
+  # - name: theta
+  #   label: Theta
+  #   type: motor
+  #   pv: BL07A:m1
+  #   step: 0.01

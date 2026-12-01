@@ -1,0 +1,16 @@
+# Simulated beamline for development. Run with scripts/run_sim_ioc.sh
+record(ao, "TEST:m1")  { field(DESC,"Sample X") field(PREC,"3") field(EGU,"mm") field(DRVL,"-100") field(DRVH,"100") }
+record(ao, "TEST:m2")  { field(DESC,"Sample Y") field(PREC,"3") field(EGU,"mm") field(DRVL,"-100") field(DRVH,"100") }
+record(calc, "TEST:det") {
+  field(DESC,"2D gaussian + noise")
+  field(INPA,"TEST:m1 CP") field(INPB,"TEST:m2 CP")
+  field(CALC,"100*EXP(-(A*A)/8)*EXP(-(B*B)/18)+RNDM*2")
+  field(PREC,"3")
+}
+record(calc, "TEST:det2") {
+  field(DESC,"linear + noise")
+  field(INPA,"TEST:m1 CP")
+  field(CALC,"5*A+50+RNDM*3")
+  field(PREC,"3")
+}
+record(calc, "TEST:counter") { field(DESC,"heartbeat") field(SCAN,".5 second") field(CALC,"VAL+1") }
