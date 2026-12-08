@@ -2,12 +2,13 @@
 
 ## Setup
 ```bash
-conda activate bluesky            # env already exists on the dev machine (WSL2 + WSLg)
+conda env create -f environment.yml   # first time only (see docs/SETUP.md)
+conda activate bluesky
 cd ~/nsrrc-bluesky
 pip install -e .                  # optional: gives the `nsrrc-bluesky` console command
 ```
 Key versions verified 2026-12-01: Python 3.11, bluesky 1.16, ophyd 1.11, ophyd-async 0.21,
-pyepics 3.5.10, databroker 2.0, tiled 0.2, PySide6 6.12, pyqtgraph 0.14, EPICS Base 7.0.9.
+pyepics 3.5.10, databroker 2.0, tiled 0.2, PySide6 6.12, pyqtgraph 0.14, EPICS Base 7.0.10.
 
 ## Run
 | Purpose                              | Command                                             |

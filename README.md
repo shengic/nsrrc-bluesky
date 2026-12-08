@@ -8,6 +8,8 @@ later analysis and machine learning.
 
 ## Quick start (simulated beamline)
 
+First-time installation: see `docs/SETUP.md` (`conda env create -f environment.yml`).
+
 ```bash
 conda activate bluesky
 python -m nsrrc_bluesky --sim-ioc      # starts the simulated IOC + the UI in one go
@@ -70,6 +72,7 @@ with h5py.File("data/2026-12-01/scan00012_3f1a9c0e/run.h5") as h5:
   saved-run browser, main window
 
 ## Documentation
+- `docs/SETUP.md` — installation, environment, configuration and command lines (start here)
 - `docs/USER_MANUAL.pdf` — operator / user manual with screenshots
   (rebuild: `python scripts/make_manual_screenshots.py && python scripts/build_manual.py`)
 - `CLAUDE.md` — rules and conventions for (AI-assisted) development

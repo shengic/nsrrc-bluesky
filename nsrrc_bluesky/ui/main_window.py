@@ -4,9 +4,9 @@ from __future__ import annotations
 import logging
 
 from PySide6.QtCore import Qt, Slot
-from PySide6.QtGui import QAction
+from PySide6.QtGui import QAction, QKeySequence
 from PySide6.QtWidgets import (
-    QDockWidget, QMainWindow, QMessageBox, QPlainTextEdit, QTabWidget,
+    QDockWidget, QMainWindow, QMessageBox, QPlainTextEdit, QPushButton, QTabWidget,
 )
 
 from ..config import AppConfig
@@ -79,7 +79,16 @@ class MainWindow(QMainWindow):
         act = QAction("Show data folder path", self)
         act.triggered.connect(lambda: QMessageBox.information(self, "Data folder", str(cfg.data_dir)))
         file_menu.addAction(act)
-        act = QAction("&Quit", self); act.triggered.connect(self.close); file_menu.addAction(act)
+        act = QAction("&Quit", self)
+        act.setShortcut(QKeySequence.Quit)
+        act.triggered.connect(self.close)
+        file_menu.addAction(act)
+
+        # ---- status bar: Exit button (goes through closeEvent's confirmation) ------
+        self.exit_button = QPushButton("Exit")
+        self.exit_button.setToolTip("Close the application (Ctrl+Q)")
+        self.exit_button.clicked.connect(self.close)
+        self.statusBar().addPermanentWidget(self.exit_button)
 
         self.statusBar().showMessage(f"config: {cfg.source}   data: {cfg.data_dir}")
         if errors:

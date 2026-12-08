@@ -1,0 +1,22 @@
+# Conda environment for the NSRRC Bluesky UI.
+#   conda env create -f environment.yml      # first time
+#   conda env update -f environment.yml      # after this file changes
+#   conda activate bluesky
+#   pip install -e .                         # from the repo root
+name: bluesky
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - epics-base          # softIoc, caget, caput, camonitor
+  - bluesky
+  - ophyd
+  - pyepics
+  - event-model
+  - numpy
+  - pandas
+  - h5py
+  - pyyaml
+  - pyside6
+  - pyqtgraph
+  - pytest
