@@ -1,8 +1,11 @@
 # Roadmap / open items
 
 ## Blocked on beamline information (owner: NSRRC)
-- [ ] Beamline name and CA gateway / address list.
-- [ ] PV list: motors (record type), detectors / scalers, shutters, monochromator.
+- [x] Beamline name: **TPS 44A**.
+- [ ] CA gateway / address list (may not be needed on the Ubuntu machine on the 44A network).
+- [x] PV list: names received (`config/pvlists/44a-dbl-all.txt`, interpreted in `docs/44A_PV_MAP.md`).
+- [ ] Record types: confirm with `--check` on the 44A Ubuntu machine.
+- [ ] Counter01/02 channel map (I0 / It / Iref / fluorescence); which axes users may move.
 - [ ] Required scan types (energy scan? mesh? time series? fly scan?).
 - [ ] Data destination (local disk vs. network share) and retention.
 - [ ] ML use case: which quantities/labels must be recorded per run.
@@ -14,16 +17,23 @@
 - [ ] Baseline stream: record all positioners at start/end of each run (`SupplementalData`).
 - [ ] Scan presets (save/load scan-panel settings as YAML).
 - [ ] Per-device limits from config and soft-limit checks before a move.
-- [ ] Config reload without restart; config validation CLI (`python -m nsrrc_bluesky --check`).
+- [ ] Config reload without restart.
+- [x] PV/config check CLI: `python -m nsrrc_bluesky --check`.
+- [ ] `--check`: connect all PVs in parallel (now one at a time: minutes when unreachable).
 
 ## Once PVs are known
-- [ ] `scaler` device type with preset time; `area_detector` type with IOC-side HDF5.
-- [ ] Energy / monochromator pseudo-positioner and `energy_scan` plan.
+- [ ] `counter` device type for `44a:Counter01/02` (preset time, start, read CH0–7); `area_detector` type.
+- [ ] Energy (`44a:QMono:Energy`) positioner and `energy_scan` plan (XAS regions).
+- [ ] Slit device + `slit_scan` / blade-current centring; mirror pitch optimisation; beam-on-screen camera.
+- [ ] Temperature series (Cryostation / e3k), HV ramp (iseg), optics presets (CM/TFM Pos1–4).
+- [ ] Injection (`TPSBL:InjLongGateOn`) and vacuum suspenders.
 - [ ] Shutter / interlock status in the device panel; refuse scans when closed.
-- [ ] Beamline config file `config/<beamline>.yaml` + a short operator guide.
+- [ ] Beamline config file: draft `config/44a.yaml` exists; finish after `--check` + a short operator guide.
 
 ## Later / optional
 - [ ] `bluesky-queueserver` backend so multiple clients (UI, Jupyter) share one RunEngine.
 - [ ] Persist documents to databroker/tiled in addition to files.
 - [ ] Packaging for the beamline PC (conda-pack or installer), autostart.
-- [ ] Git repository + CI running the test suite.
+- [x] Git repository (GitHub).
+- [ ] CI running the test suite.
+- [ ] Install on the 44A Ubuntu machine.

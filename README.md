@@ -20,6 +20,18 @@ python -m nsrrc_bluesky --sim-ioc      # starts the simulated IOC + the UI in on
 To run the simulator separately instead: `scripts/run_sim_ioc.sh` in another terminal
 (softIoc exits if stdin closes, so background it as `(sleep 36000 | scripts/run_sim_ioc.sh &)`).
 
+## Beamline 44A (first real beamline)
+
+- `config/44a.yaml`: draft config (sample stages, mono energy, slits, counters, monitors)
+- `config/pvlists/44a-dbl-all.txt`: full 44A record list
+- `docs/44A_PV_MAP.md`: what the PVs are, and the planned devices/plans
+- `docs/STATUS.md`: current status and next steps
+
+Check a config against the live PVs before using it (read-only, nothing moves):
+```bash
+python -m nsrrc_bluesky --config config/44a.yaml --check
+```
+
 ## Configure real devices
 
 Edit `config/devices.yaml`:
@@ -82,6 +94,9 @@ with h5py.File("data/2026-12-01/scan00012_3f1a9c0e/run.h5") as h5:
 - `docs/DATA_FORMAT.md` — what is written per run and how to read it
 - `docs/TROUBLESHOOTING.md`
 - `docs/ROADMAP.md` — open items, incl. what is still needed from the beamline
+- `docs/STATUS.md` — current status, short report, next steps
+- `docs/PV_CHECKLIST.md` — what to collect from the beamline together with the PV names
+- `docs/44A_PV_MAP.md` — beamline 44A PV families and planned subroutines
 - `CHANGELOG.md`
 
 ## Tests

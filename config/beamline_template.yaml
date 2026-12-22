@@ -1,0 +1,51 @@
+# Template for a real beamline. Copy it, fill in the PV names, then check it:
+#
+#   cp config/beamline_template.yaml config/<beamline>.yaml      # e.g. config/bl07a.yaml
+#   python -m nsrrc_bluesky --config config/<beamline>.yaml --check
+#   python -m nsrrc_bluesky --config config/<beamline>.yaml
+#
+# Every <...> below must be replaced. Delete the example entries you don't need.
+# Reference: docs/DEVICES.md. What to ask for: docs/PV_CHECKLIST.md.
+
+beamline: <BLxxx>                  # shown in the window title, saved with every run
+
+epics:
+  ca_addr_list: "<gateway-or-IOC-address>"   # space-separated if several
+  ca_auto_addr_list: false                   # keep false on WSL2 / behind a gateway
+
+data_dir: <absolute/path/for/data>  # must be writable; created if missing
+connect_timeout: 5.0                # seconds per device at start-up
+
+devices:
+  # ---- positioners: things you move (scan axes) ----------------------------------
+  # EPICS motor record: give the record prefix WITHOUT a field (no .VAL / .RBV)
+  - name: <short_name>             # unique, no spaces; used as the column name in data files
+    label: <Name shown in the UI>
+    type: motor
+    pv: <PREFIX:m1>
+    step: 0.1                      # default tweak step
+    # units: mm                    # optional; the motor's EGU is used if left out
+
+  # Any other writable PV (e.g. an ao record, a temperature setpoint)
+  - name: <short_name>
+    label: <Name shown in the UI>
+    type: setpoint
+    pv: <PREFIX:SP>                # PV that is written
+    readback_pv: <PREFIX:RBV>      # optional: PV that is read back, if different
+    units: <unit>
+    step: 1.0
+
+  # ---- detectors: values recorded at every scan point ------------------------------
+  # NOTE: a scaler channel (e.g. ...scaler1.S2) only updates when the scaler counts.
+  # The UI does not start a count yet; tell the developer if your detectors are scalers.
+  - name: <short_name>
+    label: <Name shown in the UI>
+    type: readback
+    pv: <PREFIX:value>
+
+  # ---- monitors: shown live, not recorded as scan detectors (ring current, vacuum, ...)
+  - name: <short_name>
+    label: <Name shown in the UI>
+    type: readback
+    pv: <PREFIX:value>
+    kind: monitor

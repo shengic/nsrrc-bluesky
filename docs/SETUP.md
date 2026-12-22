@@ -129,7 +129,11 @@ Full reference: `docs/DEVICES.md`.
   file is in `config/`, otherwise against the folder that holds the YAML file.
 - On WSL2, CA broadcast doesn't reach the beamline network. Set `ca_addr_list` to the
   gateway or IOC host address, and keep `ca_auto_addr_list: false`.
-- Before starting the UI, check each new PV with `caget` (section 3).
+- Start from `config/beamline_template.yaml`; `docs/PV_CHECKLIST.md` lists what to ask for.
+- **Beamline 44A**: `config/44a.yaml` already exists. On the Ubuntu machine on the 44A network
+  it uses CA broadcast (`ca_auto_addr_list: true`); if PVs don't connect, set `ca_addr_list`.
+- Before starting the UI, check the whole file (read-only, nothing is moved):
+  `python -m nsrrc_bluesky --config config/bl07a.yaml --check`
 
 ---
 
@@ -144,6 +148,7 @@ Activate the environment first (section 3), and run these from the repo folder.
 | **At the beamline** (IOCs already running) | `python -m nsrrc_bluesky --config config/bl07a.yaml` |
 | Same, using the installed command | `nsrrc-bluesky --config config/bl07a.yaml` |
 | More detail in the log (for troubleshooting) | add `--log-level DEBUG` |
+| Check all PVs in a config, no UI | `python -m nsrrc_bluesky --config config/bl07a.yaml --check` |
 | Show all options | `python -m nsrrc_bluesky --help` |
 | Run the simulator alone, in its own terminal | `scripts/run_sim_ioc.sh` (Ctrl+C stops it) |
 
@@ -153,6 +158,7 @@ Activate the environment first (section 3), and run these from the repo folder.
 |---|---|---|
 | `--config PATH` | `config/devices.yaml` (simulator) | Device / EPICS / data-folder configuration to use. |
 | `--sim-ioc` | off | Also start the simulated IOC (`config/sim_ioc.db`) and stop it when the UI closes. **Development only.** Don't use it at the beamline. |
+| `--check` | off | Check every PV in the config (connects? right type? writable?), print a report and exit. Reads only. Exit code 1 if any error. |
 | `--log-level LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARNING` or `ERROR`. Messages go to the terminal. The Log panel in the window shows user-level messages. |
 
 `./start.sh` activates the `bluesky` environment and runs

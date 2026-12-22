@@ -13,6 +13,8 @@ def main(argv=None):
     parser.add_argument("--log-level", default="INFO")
     parser.add_argument("--sim-ioc", action="store_true",
                         help="also start the simulated IOC (config/sim_ioc.db) and stop it on exit")
+    parser.add_argument("--check", action="store_true",
+                        help="check every PV in the config (connects? right type?) and exit; no UI")
     args = parser.parse_args(argv)
     logging.basicConfig(level=args.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
@@ -23,6 +25,15 @@ def main(argv=None):
     ioc = None
     if args.sim_ioc:
         ioc = _start_sim_ioc()
+
+    if args.check:
+        from .check import run_check     # imports pyepics: only after the CA environment is set
+        try:
+            return run_check(cfg)
+        finally:
+            if ioc is not None:
+                ioc.terminate()
+                ioc.wait(5)
 
     from PySide6.QtWidgets import QApplication
     from .devices import build_devices, connect_devices

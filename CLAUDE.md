@@ -47,4 +47,7 @@ over EPICS Channel Access. Read `docs/ARCHITECTURE.md` before changing the engin
 - Keep widgets dumb: they consume Bluesky documents via `__call__(name, doc)` so they can be
   tested without a GUI thread.
 - Update `CHANGELOG.md` and, when scope changes, `docs/ROADMAP.md`.
-- Beamline specifics (PVs, gateway, scan types) are **still TBD** — see `docs/ROADMAP.md`.
+- First real beamline is **TPS 44A**: record list `config/pvlists/44a-dbl-all.txt`, interpretation
+  and planned devices/plans in `docs/44A_PV_MAP.md`, draft config `config/44a.yaml`, status in
+  `docs/STATUS.md`. 44A PVs are unreachable from the WSL dev PC; live checks run on the Ubuntu
+  machine on the 44A network. Gateway, channel map and scan types are still open (`docs/ROADMAP.md`).

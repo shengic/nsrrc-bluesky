@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 — 2026-12-22
+- `python -m nsrrc_bluesky --check`: checks every PV in a config (connects, record type,
+  value, units, write access, configured type fits the record) and exits; no UI, read-only.
+- `config/beamline_template.yaml` and `docs/PV_CHECKLIST.md` to prepare for real beamline PVs.
+- `config/pvlists/44a-dbl-all.txt` (beamline 44A record list) and `docs/44A_PV_MAP.md`:
+  what each PV group is (inferred from names) and pseudo-code for the planned devices and plans.
+- `config/44a.yaml`: first draft 44A config (sample stages, mono, Slits1, KB pitch, Counter01
+  channels, slit blade currents, vacuum/injection monitors); gateway address still TODO.
+- `docs/STATUS.md`: project status, short report and next steps.
+- Docs updated for 44A (README, SETUP, ROADMAP, DEVELOPMENT, TROUBLESHOOTING).
+- Known issue: `--check` connects one PV at a time; with unreachable PVs it takes minutes.
+
 ## 0.1.2 — 2026-12-08
 - Exit button in the status bar (bottom right) and Ctrl+Q shortcut for File → Quit; both go
   through the existing "a plan is running, quit anyway?" confirmation.

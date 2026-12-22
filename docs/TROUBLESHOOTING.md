@@ -12,3 +12,5 @@
 | Qt window does not appear on WSL2 | Ensure WSLg: `echo $WAYLAND_DISPLAY $DISPLAY` should be set. `QT_QPA_PLATFORM=xcb` as fallback. |
 | Tests hang | A stale `softIoc` from a previous run holds the PVs: `pkill -x softIoc`. |
 | `EpicsMotor` connect fails on simulator | Base softIoc has no motor record; use `type: setpoint` for `ao` PVs in the sim config. |
+| `--check` takes minutes and every PV is `NOT CONNECTED` | The PVs are unreachable from this computer (e.g. 44A PVs from the WSL dev PC); each PV waits `connect_timeout`. Run it on the beamline machine, or fix `ca_addr_list`. Test with `caget <PV>` first. |
+| Tests report `skipped` | `softIoc` is not on PATH: activate the env with `conda activate bluesky` (not just its python). |

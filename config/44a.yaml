@@ -1,0 +1,72 @@
+# Beamline 44A: first draft, a small starter set taken from config/pvlists/44a-dbl-all.txt.
+# What each PV is (inferred from names): docs/44A_PV_MAP.md.
+#
+#   python -m nsrrc_bluesky --config config/44a.yaml --check     # read-only, safe
+#   python -m nsrrc_bluesky --config config/44a.yaml
+#
+# TODO before first real use (questions in docs/44A_PV_MAP.md section 3):
+#   - CA gateway address (epics.ca_addr_list)
+#   - Counter01 channel map (which channel is I0 / It / Iref)
+#   - which axes users may move from this UI
+
+beamline: 44A
+
+epics:
+  # Runs on the Ubuntu machine on the 44A network. If that machine is in the IOC subnet,
+  # broadcast discovery works and nothing else is needed. If PVs don't connect, ask the
+  # beamline staff for the IOC/gateway address, put it below and set auto to false.
+  # (From the WSL dev PC none of these PVs are reachable; that's expected.)
+  # ca_addr_list: "<gateway-or-IOC-address>"
+  ca_auto_addr_list: true
+
+data_dir: ./data/44a
+connect_timeout: 3.0
+
+devices:
+  # ---- positioners -----------------------------------------------------------------
+  # Sample stage 1
+  - {name: smp_x, label: Sample X, type: motor, pv: "44a:SMP:X", step: 0.1}
+  - {name: smp_z, label: Sample Z, type: motor, pv: "44a:SMP:Z", step: 0.1}
+  - {name: smp_r, label: Sample R, type: motor, pv: "44a:SMP:R", step: 1.0}
+  # Sample stage 2
+  - {name: smp2_x, label: Sample2 X, type: motor, pv: "44a:SMP2:X", step: 0.1}
+  - {name: smp2_z, label: Sample2 Z, type: motor, pv: "44a:SMP2:Z", step: 0.1}
+
+  # Monochromator. Energy is a pseudo axis: --check shows whether it is a motor record.
+  # If it is not, the soft-motor interface 44a:QMono_NRG:Drive/Readback/Done is the fallback.
+  - {name: energy, label: Mono energy, type: motor, pv: "44a:QMono:Energy", step: 1.0}
+  - {name: bragg, label: Mono Bragg, type: motor, pv: "44a:QMono:Bragg", step: 0.001}
+
+  # Slits1: centre / opening pseudo axes
+  - {name: s1_xc, label: Slits1 X centre, type: motor, pv: "44a:Slits1:XCenter", step: 0.05}
+  - {name: s1_xg, label: Slits1 X opening, type: motor, pv: "44a:Slits1:XOpening", step: 0.05}
+  - {name: s1_zc, label: Slits1 Z centre, type: motor, pv: "44a:Slits1:ZCenter", step: 0.05}
+  - {name: s1_zg, label: Slits1 Z opening, type: motor, pv: "44a:Slits1:ZOpening", step: 0.05}
+
+  # KB mirror pitch (alignment scans)
+  - {name: hfm_pitch, label: HFM pitch, type: motor, pv: "44a:HFM:Pitch", step: 0.001}
+  - {name: vfm_pitch, label: VFM pitch, type: motor, pv: "44a:VFM:Pitch", step: 0.001}
+
+  # ---- detectors ---------------------------------------------------------------------
+  # Counter01 channels. NOTE: the UI does not start a count yet (Counter device = next step),
+  # so these only show what the counter last counted. Channel names are TODO.
+  - {name: cnt1_ch0, label: Counter01 CH0, type: readback, pv: "44a:Counter01:RDAL:CH0"}
+  - {name: cnt1_ch1, label: Counter01 CH1, type: readback, pv: "44a:Counter01:RDAL:CH1"}
+  - {name: cnt1_ch2, label: Counter01 CH2, type: readback, pv: "44a:Counter01:RDAL:CH2"}
+  - {name: cnt1_ch3, label: Counter01 CH3, type: readback, pv: "44a:Counter01:RDAL:CH3"}
+  - {name: cnt1_time, label: Counter01 time, type: readback, pv: "44a:Counter01:TMR"}
+
+  # Slits1 blade currents (4 blades): beam position
+  - {name: s1_fi1, label: Slits1 blade 1, type: readback, pv: "44a-Slits1:CurMD:FI1"}
+  - {name: s1_fi2, label: Slits1 blade 2, type: readback, pv: "44a-Slits1:CurMD:FI2"}
+  - {name: s1_fi3, label: Slits1 blade 3, type: readback, pv: "44a-Slits1:CurMD:FI3"}
+  - {name: s1_fi4, label: Slits1 blade 4, type: readback, pv: "44a-Slits1:CurMD:FI4"}
+
+  # ---- monitors (shown live only) -----------------------------------------------------
+  - {name: injection, label: TPS injection gate, type: readback, pv: "TPSBL:InjLongGateOn", kind: monitor}
+  - {name: moving, label: Any 44A motor moving, type: readback, pv: "44a:moving", kind: monitor}
+  - {name: ioc_heartbeat, label: IOC heartbeat, type: readback, pv: "44a:HEARTBEAT", kind: monitor}
+  - {name: vac_qmono, label: Vacuum QMono, type: readback, pv: "44a-QMono:Vac-IG-4:Pres-I", kind: monitor}
+  - {name: vac_maia, label: Vacuum Maia, type: readback, pv: "44a-Maia:Vac-IG-9:Pres-I", kind: monitor}
+  - {name: flow_qmono, label: QMono water flow, type: readback, pv: "44a-QMono:HHL-WCC-QMono:Flow-I", kind: monitor}
+  - {name: cryo_sample_t, label: Cryostation sample T, type: readback, pv: "44a:Cryostation:SampleTemp", kind: monitor}

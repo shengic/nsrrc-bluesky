@@ -28,6 +28,11 @@ caget TEST:m1 TEST:det ; caput TEST:m1 1.5 ; camonitor TEST:counter
 ```bash
 python -m pytest tests -q
 ```
+Run inside `conda activate bluesky`: the activation puts `softIoc` on PATH; without it the
+EPICS tests are skipped, not failed.
+
+Beamline 44A: devices and plans to build are planned in `docs/44A_PV_MAP.md`; current state in
+`docs/STATUS.md`.
 - `tests/conftest.py` starts a soft IOC on `config/sim_ioc.db` for the session and forces
   `QT_QPA_PLATFORM=offscreen` and CA to localhost.
 - `test_writer_and_plans.py`: no EPICS, uses `ophyd.sim`; covers plans + `RunWriter`.
